@@ -8,3 +8,6 @@ export interface Service {
     id: string,
     isVisible: boolean,
 }
+
+export type CreateService = Omit<Service, 'id'>
+export type UpdateService = Partial<Omit<Service, 'id'>>

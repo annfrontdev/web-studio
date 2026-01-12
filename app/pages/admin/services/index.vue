@@ -25,20 +25,19 @@ async function updateServices() {
 }
 
 async function remove(id: string) {
-     console.log('1 start')
 
      try {
           const approved = await store.openPopup('Удалить услугу?')
-          console.log('5 approved =', approved)
+
 
           if (approved) {
-               removeService(id)
+               await removeService(id)
           }
 
-          await updateServices()
      } catch (error) {
           console.log(error);
      } finally {
+          await updateServices()
           store.closePopup()
           close()
      }
