@@ -5,42 +5,39 @@ import { removeService } from '~/api/session';
 import { useDialopPopupStore } from '~/stores/dialog-modal';
 import ServiceTableMenu from '~/components/admin/ServiceTableMenu.vue';
 import type { Service } from '~/types/services';
+import { useServices } from '~/composables/useServices';
 
 const store = useDialopPopupStore()
 
-definePageMeta({
-     layout: 'admin'
-})
+const { services, status } = useServices()
 
-const services = ref<Service[]>([])
+// onMounted(updateServices)
 
-onMounted(updateServices)
-
-async function updateServices() {
-     try {
-          services.value = await getServices()
-     } catch (error) {
-          console.log(error);
-     }
-}
+// async function updateServices() {
+//      try {
+//           services.value = await getServices()
+//      } catch (error) {
+//           console.log(error);
+//      }
+// }
 
 async function remove(id: string) {
 
-     try {
-          const approved = await store.openPopup('Удалить услугу?')
+     //      try {
+     //           const approved = await store.openPopup('Удалить услугу?')
 
 
-          if (approved) {
-               await removeService(id)
-          }
+     //           if (approved) {
+     //                await removeService(id)
+     //           }
 
-     } catch (error) {
-          console.log(error);
-     } finally {
-          await updateServices()
-          store.closePopup()
-          close()
-     }
+     //      } catch (error) {
+     //           console.log(error);
+     //      } finally {
+     //           await updateServices()
+     //           store.closePopup()
+     //           close()
+     //      }
 }
 
 const currentService = ref<null | Service>(null)
@@ -56,12 +53,14 @@ function close() {
 const VISABILITY_KEY = 'isVisible'
 
 async function changeVisability(service: Service) {
-     try {
-          await editServiceField(service.id, { [VISABILITY_KEY]: !service.isVisible })
-     } catch (error) {
-          console.log('Sorry, we cant change visability');
-     }
+     //      try {
+     //           await editServiceField(service.id, { [VISABILITY_KEY]: !service.isVisible })
+     //      } catch (error) {
+     //           console.log('Sorry, we cant change visibility');
+     //      }
 }
+
+const route = useRoute()
 </script>
 
 <template>
@@ -75,7 +74,9 @@ async function changeVisability(service: Service) {
                     </NuxtLink>
                </div>
 
-               <div v-if="services.length">
+               <div v-if="status === 'pending'">Загрузка...</div>
+
+               <div v-else-if="status === 'success' && services.length">
                     <ServiceTable :services="services" @remove="remove" @openMenu="openMenu" />
                     <ServiceTableMenu v-if="currentService" :currentService="currentService" @remove="remove"
                          @close="close" @change-visability="changeVisability" />

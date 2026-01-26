@@ -23,4 +23,20 @@ export default defineNuxtConfig({
       },
     },
   },
+
+  app: {
+    head: {
+      title: 'Yugin - админ панель',
+      htmlAttrs: {
+        lang: 'ru',
+      },
+    },
+  },
+
+  runtimeConfig: {
+    public: {
+      supabaseUrl: process.env.SUPABASE_URL,
+      supabaseKey: process.env.SUPABASE_PUBLIC_KEY,
+    },
+  },
 })

@@ -1,13 +1,20 @@
 <script lang='ts'>
-definePageMeta({
-  layout: 'admin'
-})
 </script>
 
 <template>
-    <NuxtLayout name="admin">
-      Hello
-    </NuxtLayout>
+  <NuxtLayout name="admin">
+    <NuxtPage />
+  </NuxtLayout>
 </template>
 
-<style lang='scss'></style>
+<style lang='scss'>
+.layout-enter-active,
+.layout-leave-active {
+  transition: all 0.4s;
+}
+
+.layout-enter-from,
+.layout-leave-to {
+  filter: grayscale(1);
+}
+</style>

@@ -23,7 +23,7 @@ const category = ref<Category>(categories[0]?.value as Category)
 const interval = ref<Interval>(intervals[0]?.value as Interval)
 const isVisible = ref(true)
 const route = useRoute()
-const id = ref(route.params.id)
+const id = computed(() => route.params.id)
 
 const service = computed(() => ({
     title: title.value,
