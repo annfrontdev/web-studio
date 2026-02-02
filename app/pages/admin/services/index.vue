@@ -1,44 +1,21 @@
 <script setup lang='ts'>
-import { editServiceField, getServices } from '~/api/session';
+definePageMeta({
+     layout: 'admin'
+})
+
 import ServiceTable from '~/components/admin/ServiceTable.vue';
-import { removeService } from '~/api/session';
 import { useDialopPopupStore } from '~/stores/dialog-modal';
 import ServiceTableMenu from '~/components/admin/ServiceTableMenu.vue';
 import type { Service } from '~/types/services';
 import { useServices } from '~/composables/useServices';
+import { useSingleServiceActions } from '~/composables/useSingleServiceActions';
+
+const { openPopup, closePopup } = useDialopPopupStore()
 
 const store = useDialopPopupStore()
 
-const { services, status } = useServices()
-
-// onMounted(updateServices)
-
-// async function updateServices() {
-//      try {
-//           services.value = await getServices()
-//      } catch (error) {
-//           console.log(error);
-//      }
-// }
-
-async function remove(id: string) {
-
-     //      try {
-     //           const approved = await store.openPopup('Удалить услугу?')
-
-
-     //           if (approved) {
-     //                await removeService(id)
-     //           }
-
-     //      } catch (error) {
-     //           console.log(error);
-     //      } finally {
-     //           await updateServices()
-     //           store.closePopup()
-     //           close()
-     //      }
-}
+const { data: services, status } = useServices()
+const { remove } = useSingleServiceActions()
 
 const currentService = ref<null | Service>(null)
 
@@ -46,47 +23,55 @@ function openMenu(service: Service) {
      currentService.value = service
 }
 
-function close() {
+function closeMenu() {
      currentService.value = null
 }
 
 const VISABILITY_KEY = 'isVisible'
 
 async function changeVisability(service: Service) {
-     //      try {
-     //           await editServiceField(service.id, { [VISABILITY_KEY]: !service.isVisible })
-     //      } catch (error) {
-     //           console.log('Sorry, we cant change visibility');
-     //      }
 }
 
 const route = useRoute()
+
+async function removeService(id: number) {
+     try {
+          const r = await openPopup('Точно хотите УДАЛИТЬ?')
+          console.log(r);
+          if (r) {
+               remove(id)
+          }
+     } catch (error) {
+          console.log(error);
+     } finally {
+          closeMenu()
+          closePopup()
+     }
+}
 </script>
 
 <template>
-     <NuxtLayout name="admin">
-          <div class="services">
-               <div class="services__top">
-                    <h2>Услуги</h2>
-                    <NuxtLink to="/admin/services/create" class="services__editing-opener">
-                         <Icon name="codicon:add" />
-                         <span>Добавить услугу</span>
-                    </NuxtLink>
-               </div>
 
-               <div v-if="status === 'pending'">Загрузка...</div>
-
-               <div v-else-if="status === 'success' && services.length">
-                    <ServiceTable :services="services" @remove="remove" @openMenu="openMenu" />
-                    <ServiceTableMenu v-if="currentService" :currentService="currentService" @remove="remove"
-                         @close="close" @change-visability="changeVisability" />
-               </div>
-
-               <EmptyStatus v-else />
-
-
+     <div class="services">
+          <div class="services__top">
+               <h2>Услуги</h2>
+               <NuxtLink to="/admin/services/create" class="services__editing-opener">
+                    <Icon name="codicon:add" />
+                    <span>Добавить услугу</span>
+               </NuxtLink>
           </div>
-     </NuxtLayout>
+
+          <div v-if="status === 'pending'">Загрузка...</div>
+
+          <div v-else-if="status === 'success' && services && services.length">
+               <ServiceTable :services="services" @remove="remove" @openMenu="openMenu" @open-page="" />
+               <ServiceTableMenu v-if="currentService" :currentService="currentService" @remove="removeService"
+                    @closeMenu="closeMenu" @change-visability="changeVisability" />
+          </div>
+
+          <EmptyStatus v-else />
+     </div>
+
 </template>
 
 <style lang='scss'>

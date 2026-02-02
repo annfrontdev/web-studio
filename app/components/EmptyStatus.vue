@@ -11,5 +11,6 @@
     justify-content: center;
     align-items: center;
     font-size: 2em;
+    padding: 4rem 1rem;
 }
 </style>

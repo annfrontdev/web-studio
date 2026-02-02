@@ -1,23 +1,16 @@
 <script setup lang='ts'>
-import { useServices } from '~/composables/useServices';
-import { getService } from '~/api/session';
+import { useSingleService } from '~/composables/useSingleService';
 import ServiceForm from '~/components/admin/ServiceForm.vue';
 import BackButton from '~/elements/BackButton.vue';
 import type { Service } from '~/types/services';
 import { getParam } from '~/utils';
 
+
 const storaged = ref<Service | null>(null)
 const route = useRoute()
 const id = getParam(route.params.id)
 
-const { services } = useServices()
-
-onMounted(async () => {
-    if (!route.params.id) return;
-    console.log(route.params.id);
-
-    storaged.value = await getService(id)
-})
+const { service } = useSingleService(id)
 </script>
 
 <template>
@@ -25,8 +18,8 @@ onMounted(async () => {
         <div class="wrapper">
             <BackButton link="/admin/services" />
             <h2>Редактирование услуги</h2>
-            {{ services }}
-            <!-- <ServiceForm /> -->
+            <ServiceForm v-if="service" :service="service"  />
+            <div v-else>Услуга не найдена</div>
         </div>
     </div>
 </template>

@@ -1,8 +1,9 @@
-<script setup lang='ts'></script>
+<script setup lang='ts'>
+defineEmits(['closePopup'])</script>
 
 <template>
     <div class="base-popup">
-        <div class="overlay"></div>
+        <div class="overlay" @click="$emit('closePopup')"></div>
         <div class="base-popup__content">
             <slot></slot>
         </div>

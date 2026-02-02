@@ -1,11 +1,11 @@
 <script setup lang='ts'>
 definePageMeta({
-     middleware: 'admin'
+     layout: 'admin'
 })
 </script>
 
 <template>
-     <NuxtLayout name="admin">Leads</NuxtLayout>
+   <NuxtPage />
 </template>
 
 <style lang='scss'></style>

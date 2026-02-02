@@ -1,8 +1,6 @@
 <script setup lang='ts'>
 import { useServices } from '~/composables/useServices';
 
-// const { data: services, status, error, refresh, clear } = useFetch('/api/services')
-// provide('services', services)
 const { status, execute } = useServices()
 
 execute()

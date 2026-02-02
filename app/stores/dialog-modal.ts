@@ -6,8 +6,8 @@ export const useDialopPopupStore = defineStore('dialog-popup', () => {
 
     let resolver: ((value: boolean) => void) | null = null
 
-    function openPopup(q: string) {
-        console.log('2 openPopup')
+    function openDialogModal(q: string) {
+        console.log('2 openDialogModal')
 
         isOpen.value = true
         question.value = q
@@ -19,7 +19,7 @@ export const useDialopPopupStore = defineStore('dialog-popup', () => {
         })
     }
 
-    function closePopup() {
+    function closeDialogModal() {
         isOpen.value = false
         question.value = ''
         resolver?.(false)
@@ -33,5 +33,5 @@ export const useDialopPopupStore = defineStore('dialog-popup', () => {
         resolver = null
     }
 
-    return { isOpen, openPopup, question, closePopup, approve }
+    return { isOpen, openDialogModal, question, closeDialogModal, approve }
 })

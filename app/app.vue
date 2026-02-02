@@ -1,20 +1,26 @@
 <script setup lang='ts'>
 import DialogPopup from '~/components/DialogPopup.vue';
 import { useDialopPopupStore } from '~/stores/dialog-modal'
+import { usePopupStore } from '~/stores/popup'
 
-const store = useDialopPopupStore()
+const dialogPopupStore = useDialopPopupStore()
+const popupStore = usePopupStore()
+
+const { isOpen, question } = storeToRefs(dialogPopupStore)
+const { closeDialogModal, approve } = dialogPopupStore
+
+const { closePopup } = popupStore
+const { isPopupOpen, text } = storeToRefs(popupStore)
 
 
 </script>
 
 <template>
-  <div class="app">
-    <NuxtPage />
-    <DialogPopup v-if="store.isOpen" :question="store.question" @closePopup="store.closePopup"
-      @approve="store.approve" />
-
-    <ul>
-      <li v-for="s in services" :key="s.id">{{ s.title }}</li>
-    </ul>
-  </div>
+  <NuxtLayout>
+    <div class="app">
+      <NuxtPage />
+      <DialogPopup v-if="isOpen" :question="question" @closePopup="closeDialogModal" @approve="approve" />
+    </div>
+    <BasePopup v-if="isPopupOpen" @closePopup="closePopup">{{ text }}</BasePopup>
+  </NuxtLayout>
 </template>

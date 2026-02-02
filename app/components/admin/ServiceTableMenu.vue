@@ -6,7 +6,7 @@ type Props = {
     currentService: Service
 }
 defineProps<Props>()
-defineEmits(['remove', 'changeVisability', 'close'])
+defineEmits(['remove', 'changeVisability', 'closeMenu'])
 </script>
 
 <template>
@@ -19,7 +19,7 @@ defineEmits(['remove', 'changeVisability', 'close'])
                     <NuxtLink :to="`/admin/services/${currentService.id}`">
                         <Icon name="codicon:share" />
                     </NuxtLink>
-                    <MainButton @click="$emit('close')">
+                    <MainButton @click="$emit('closeMenu')">
                         <Icon name="codicon:chrome-close" />
                     </MainButton>
                 </div>

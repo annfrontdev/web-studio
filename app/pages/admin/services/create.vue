@@ -1,19 +1,20 @@
 <script setup lang='ts'>
 import ServiceForm from '~/components/admin/ServiceForm.vue';
 import BackButton from '~/elements/BackButton.vue';
-import { addService } from '~/api/session'
 import type { Service } from '~/types/services';
+import { usePopupStore } from '~/stores/popup'
+const popupStore = usePopupStore()
+const { openPopup } = popupStore
 
 const router = useRouter()
+const { create } = useSingleServiceActions()
 
-async function create(service: Service) {
-    console.log(service);
-    
+async function createService(data: Service) {
     try {
-        addService(service)
-        router.push('/admin/services')
+        await create(data)
+        openPopup('Услуга успешно добавлена')
     } catch (error) {
-        console.log('Sorry we have bug');
+        console.log(error);
     }
 }
 </script>
@@ -23,7 +24,7 @@ async function create(service: Service) {
         <div class="wrapper">
             <BackButton link="/admin/services" />
             <h2>Создание новой услуги</h2>
-            <ServiceForm @submit="create" />
+            <ServiceForm @create="createService" />
         </div>
     </div>
 </template>
